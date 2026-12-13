@@ -27,9 +27,22 @@ document.querySelector("#contact-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const name = new FormData(form).get("name").trim();
-  document.querySelector("#form-message").textContent =
-    `Thanks, ${name}! We have received your request. You can also call or WhatsApp us at +91 86270 66535.`;
-  form.reset();
+  const message = document.querySelector("#form-message");
+
+  fetch("/", {
+    method: "POST",
+    body: new FormData(form),
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error("Submission failed");
+      message.textContent =
+        `Thanks, ${name}! We have received your request. You can also call or WhatsApp us at +91 86270 66535.`;
+      form.reset();
+    })
+    .catch(() => {
+      message.textContent =
+        "Your request could not be sent. Please call or WhatsApp us at +91 86270 66535.";
+    });
 });
 
 const bookingModal = document.querySelector("#booking-modal");
@@ -45,8 +58,12 @@ const upiHelp = document.querySelector("#upi-help");
 
 document.querySelectorAll(".schedule-day").forEach((button) => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".schedule-day").forEach((day) => day.classList.remove("active"));
+    document.querySelectorAll(".schedule-day").forEach((day) => {
+      day.classList.remove("active");
+      day.setAttribute("aria-pressed", "false");
+    });
     button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
   });
 });
 

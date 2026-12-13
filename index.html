@@ -8,6 +8,10 @@
       content="Chaudhary Gym in Baba Baroh for strength training, cardio, personal coaching, and everyday fitness."
     />
     <meta name="theme-color" content="#11130f" />
+    <meta property="og:title" content="Chaudhary Gym — Baba Baroh" />
+    <meta property="og:description" content="Strength training, cardio, personal guidance and beginner-friendly fitness in Baba Baroh." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85" />
     <title>Chaudhary Gym — Train Strong in Baba Baroh</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,6 +23,7 @@
     <script src="script.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header" id="top">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="Chaudhary Gym home">
@@ -44,7 +49,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-image" role="img" aria-label="Athlete training in a modern gym"></div>
         <div class="hero-shade"></div>
@@ -64,7 +69,7 @@
 
       <section class="proof-bar" aria-label="Gym highlights">
         <div class="container proof-grid">
-          <div><strong>7<span> DAYS</span></strong><span>WORKOUT SUPPORT</span></div>
+          <div><strong>6<span> DAYS</span></strong><span>OPEN THROUGH THE WEEK</span></div>
           <div><strong>3<span> ZONES</span></strong><span>STRENGTH, CARDIO &amp; CORE</span></div>
           <div><strong>1<span> GOAL</span></strong><span>A HEALTHIER YOU</span></div>
           <div class="proof-message">Train with confidence.<br /><span>Grow every day.</span></div>
@@ -133,12 +138,12 @@
               <h2>MAKE TIME.<br /><span>MOVE FORWARD.</span></h2>
             </div>
             <div class="schedule-controls" aria-label="Schedule days">
-              <button class="schedule-day active" type="button" data-day="Mon">MON</button>
-              <button class="schedule-day" type="button" data-day="Tue">TUE</button>
-              <button class="schedule-day" type="button" data-day="Wed">WED</button>
-              <button class="schedule-day" type="button" data-day="Thu">THU</button>
-              <button class="schedule-day" type="button" data-day="Fri">FRI</button>
-              <button class="schedule-day" type="button" data-day="Sat">SAT</button>
+              <button class="schedule-day active" type="button" data-day="Mon" aria-pressed="true">MON</button>
+              <button class="schedule-day" type="button" data-day="Tue" aria-pressed="false">TUE</button>
+              <button class="schedule-day" type="button" data-day="Wed" aria-pressed="false">WED</button>
+              <button class="schedule-day" type="button" data-day="Thu" aria-pressed="false">THU</button>
+              <button class="schedule-day" type="button" data-day="Fri" aria-pressed="false">FRI</button>
+              <button class="schedule-day" type="button" data-day="Sat" aria-pressed="false">SAT</button>
             </div>
           </div>
           <div class="schedule-list" id="schedule-list">
@@ -207,8 +212,8 @@
         <div class="container testimonial-inner">
           <p class="eyebrow"><span class="eyebrow-line"></span> GOOD THINGS HAPPEN HERE</p>
           <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote>“I came in wanting to get stronger. I found a whole community that makes me want to show up.”</blockquote>
-          <div class="testimonial-person"><span class="person-avatar">JM</span><span><strong>JAMIE M.</strong><small>MEMBER FOR 2 YEARS</small></span></div>
+          <blockquote>“A welcoming gym, clear guidance and a routine that helps you get stronger at your own pace.”</blockquote>
+          <div class="testimonial-person"><span class="person-avatar">CG</span><span><strong>CHAUDHARY GYM</strong><small>YOUR LOCAL FITNESS COMMUNITY</small></span></div>
           <div class="quote-pagination"><span class="active"></span><span></span><span></span></div>
         </div>
       </section>
@@ -252,7 +257,8 @@
               <div><span class="detail-icon">☎</span><p><strong>CALL / WHATSAPP</strong><br /><a href="tel:+918627066535">+91 86270 66535</a></p></div>
             </div>
           </div>
-          <form class="contact-form" id="contact-form">
+          <form class="contact-form" id="contact-form" name="contact" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="contact" />
             <h3>GET YOUR FREE WEEK</h3>
             <p>No pressure. Just a good place to start.</p>
             <label for="name">YOUR NAME</label>
